@@ -1,0 +1,329 @@
+{
+  "info": {
+    "_postman_id": "08ab99b2-0a32-43bb-9de2-ed696e1df571",
+    "name": "StudentData",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46404974",
+    "_collection_link": "https://go.postman.co/collection/46404974-08ab99b2-0a32-43bb-9de2-ed696e1df571?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GETOneStudentData",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status Code is 200\", () =>{\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Successful Get Request\", () =>{\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200,201]);\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/005",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "005"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GETAllStudentsData",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Successful Get Request\", () =>{\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200,201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status Code is 201\",() =>{\r",
+              "    pm.response.to.have.status(\"Created\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content_type header is present\",() =>{\r",
+              "        pm.response.to.have.header(\"Content-Type\");\r",
+              "        });\r",
+              "\r",
+              "pm.test(\"Content_type header is present\",() =>{\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cookies\", ()=>{\r",
+              "    pm.expect(pm.cookies.has(\"language\")).to.be.true;\r",
+              "});\r",
+              "pm.test(\"Cookies\", ()=>{\r",
+              "    pm.expect(pm.cookies.get(\"language\")).to.eql(\"Value\");\r",
+              "});\r",
+              "pm.test(\"ResponseTime\", ()=>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});\r",
+              "pm.test(\"ResponseTime\", ()=>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.above(5);\r",
+              "});\r",
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"Body of the rsponse\", ()=>{\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData.firstName).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData.age).to.be.a(\"number\");\r",
+              "    pm.expect(jsonData.grades).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body of the rsponse\", ()=>{\r",
+              "    \r",
+              "    pm.expect(jsonData.grades).to.be.an(\"array\");\r",
+              "    pm.expect(jsonData.grades).to.include(2.2);\r",
+              "    pm.expect(jsonData.grades).to.have.members([2.2,4, 4.4]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body of the rsponse\", ()=>{\r",
+              "    var jsonData1 = pm.response.json();\r",
+              "    pm.collectionVariables.set(\"id\", jsonData1.id); \r",
+              "    pm.expect(jsonData1.id).to.eql(pm.collectionVariables.get(\"id\"));\r",
+              "    pm.expect(jsonData1.firstName).to.eql(\"Suman\");\r",
+              "    pm.expect(jsonData1.fullName).to.eql(\"Suman Tanvi\");\r",
+              "    pm.expect(jsonData1.grades[0]).to.eql(2.2);\r",
+              "    pm.expect(jsonData1.grades[1]).to.eql(4.4);\r",
+              "    pm.expect(jsonData1.age).to.eql(16);\r",
+              "\r",
+              "});\r",
+              "var schema = {\r",
+              "  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\r",
+              "  \"type\": \"object\",\r",
+              "  \"properties\": {\r",
+              "    \"id\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"firstName\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"lastName\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"fullName\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"fatherName\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"grades\": {\r",
+              "      \"type\": \"array\",\r",
+              "      \"items\": [\r",
+              "        {\r",
+              "          \"type\": \"number\"\r",
+              "        },\r",
+              "        {\r",
+              "          \"type\": \"number\"\r",
+              "        },\r",
+              "        {\r",
+              "          \"type\": \"integer\"\r",
+              "        }\r",
+              "      ]\r",
+              "    },\r",
+              "    \"age\": {\r",
+              "      \"type\": \"integer\"\r",
+              "    },\r",
+              "    \"class\": {\r",
+              "      \"type\": \"string\"\r",
+              "    }\r",
+              "  },\r",
+              "  \"required\": [\r",
+              "    \"id\",\r",
+              "    \"firstName\",\r",
+              "    \"lastName\",\r",
+              "    \"fullName\",\r",
+              "    \"fatherName\",\r",
+              "    \"grades\",\r",
+              "    \"age\",\r",
+              "    \"class\"\r",
+              "  ]\r",
+              "}\r",
+              "pm.test(\"Schema Validation\", function(){\r",
+              "    pm.expect(tv4.validate(jsonData,schema)).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var randomNumber = Math.floor(Math.random() * 100);\r",
+              "pm.globals.set(\"StudentID\",randomNumber);\r",
+              "console.log(pm.globals.get(\"StudentID\"));\r",
+              "console.log(\"This si log\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"{{StudentID}}\",\r\n    \"firstName\": \"Kumar\",\r\n    \"lastName\": \"Kumari\",\r\n    \"fullName\": \"Kumar Kumari\",\r\n    \"fatherName\": \"Mr. Vinesh Kumar\",\r\n    \"grades\": [\r\n        2.2,\r\n        4.4,\r\n        4\r\n    ],\r\n    \"age\": 16,\r\n    \"class\": \"11\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "console.log(pm.globals.get(\"StudendID\"));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \r\n    \"age\": 22,\r\n    \"class\": \"11\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/{{StudentID}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "{{StudentID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdatePartialRequest",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"age\": 99,\r\n    \"class\": \"12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/{{StudentID}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "{{StudentID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteStudent",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/{{StudentID}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "{{StudentID}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    }
+  ]
+}
